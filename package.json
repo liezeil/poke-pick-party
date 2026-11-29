@@ -1,0 +1,21 @@
+{
+  "name": "poke-pick-party",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "validate:gifts": "node scripts/validate-gifts.mjs",
+    "test:trade": "node scripts/test-trade.mjs",
+    "validate:world": "node scripts/validate-world.mjs",
+    "check": "npm run validate:gifts && npm run test:trade && npm run validate:world"
+  },
+  "dependencies": {
+    "phaser": "~3.90.0"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}

@@ -1,0 +1,6 @@
+node_modules
+dist
+
+# private source list (has prices)
+gifts_info/
+.DS_Store

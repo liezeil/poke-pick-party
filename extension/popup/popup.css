@@ -1,0 +1,111 @@
+/* Gift Mask popup. Compact (~300px), no external resources. */
+:root {
+  --bg: #ffffff;
+  --fg: #1f2328;
+  --muted: #59636e;
+  --line: #d1d9e0;
+  --card: #f6f8fa;
+  --on: #1a7f37;
+  --off: #d1242f;
+  --off-bg: #ffebe9;
+  --accent: #0969da;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117;
+    --fg: #e6edf3;
+    --muted: #9198a1;
+    --line: #3d444d;
+    --card: #151b23;
+    --on: #3fb950;
+    --off: #f85149;
+    --off-bg: #3c1618;
+    --accent: #4493f8;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  width: 300px;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  border-top: 4px solid var(--on);
+}
+body.is-off { border-top-color: var(--off); }
+
+h1 { font-size: 15px; margin: 0; }
+h2 { font-size: 13px; margin: 0 0 8px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.lock {
+  font-size: 11px; padding: 1px 8px; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--muted);
+}
+.lock.open { color: var(--accent); border-color: var(--accent); }
+
+.status {
+  margin: 0 0 10px; padding: 8px 10px; border-radius: 6px;
+  background: var(--card); border: 1px solid var(--on); color: var(--on); font-weight: 600;
+}
+.status.off { background: var(--off-bg); border-color: var(--off); color: var(--off); }
+.status.na { border-color: var(--line); color: var(--muted); font-weight: 400; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+.prompt { border-color: var(--accent); }
+.hint { color: var(--muted); margin: 0 0 8px; font-size: 12px; }
+
+label { display: block; margin-bottom: 6px; }
+input[type="password"] {
+  display: block; width: 100%; margin-top: 2px; padding: 6px 8px;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); font: inherit;
+}
+input[type="password"]:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+
+.error { color: var(--off); min-height: 1em; margin: 4px 0; font-size: 12px; }
+
+.row { display: flex; gap: 8px; }
+.actions { margin: 10px 0 6px; }
+.actions button { flex: 1; }
+
+button {
+  font: inherit; padding: 6px 10px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--fg);
+}
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.link { border: 0; background: none; color: var(--accent); padding: 4px 0; font-size: 12px; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* Switch rows */
+.switch-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 0; border-bottom: 1px solid var(--line); margin: 0; cursor: pointer;
+}
+.switch-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+input[type="checkbox"][role="switch"] {
+  appearance: none; -webkit-appearance: none; flex: none;
+  width: 34px; height: 20px; border-radius: 999px; margin: 0; cursor: pointer;
+  background: var(--off); position: relative; transition: background 0.15s;
+}
+input[type="checkbox"][role="switch"]::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
+  border-radius: 50%; background: #fff; transition: transform 0.15s;
+}
+input[type="checkbox"][role="switch"]:checked { background: var(--on); }
+input[type="checkbox"][role="switch"]:checked::after { transform: translateX(14px); }
+input[type="checkbox"][role="switch"]:disabled { background: var(--line); cursor: default; }
+
+.legend { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; margin: 6px 0; }
+.legend ul { margin: 0; padding-left: 16px; }
+.legend li { margin: 2px 0; }
+
+[hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

@@ -1,0 +1,76 @@
+{
+  "manifest_version": 3,
+  "name": "Gift Mask",
+  "version": "1.0.0",
+  "description": "Replaces real prices with budget tier labels so the viewer never learns the cost.",
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "tiers.js",
+        "src/consts.js",
+        "src/sites.js",
+        "src/settings.js",
+        "src/tier.js",
+        "src/detect.js",
+        "src/mask.js",
+        "src/attrs.js",
+        "src/observer.js",
+        "src/content.js"
+      ],
+      "css": [
+        "prehide.css",
+        "content.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "src/main-world.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true,
+      "world": "MAIN"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Gift Mask",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "commands": {
+    "toggle-mask": {
+      "suggested_key": {
+        "default": "Alt+P"
+      },
+      "description": "Toggle price masking"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

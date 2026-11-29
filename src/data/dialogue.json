@@ -1,0 +1,283 @@
+{
+  "_comment": "All spoken/placeholder text. Edit freely. Each value is an array of lines (typewriter, advance with E). Placeholders in [BRACKETS] are things for you to replace.",
+  "professor.intro": [
+    "Christian. Good, you're here. I'm Professor Woodring.",
+    "So I'm told it's your 21st. Congrats, you're officially an adult. Mostly.",
+    "Somebody hid {total} Poké Balls around Belleville for you.",
+    "Each one has a card inside, and every card is a gift. You pick which ones you actually want.",
+    "Find them all, then hit up the Trading Post. Not graded, I promise."
+  ],
+  "professor.customize": [
+    "Quick fit check before you head out."
+  ],
+  "professor.starter": [
+    "Pick a partner. Everyone needs a sidekick."
+  ],
+  "tradingpost.greeting": [
+    "Welcome to the Trading Post.",
+    "Bring your cards here and you can trade them in for the real thing.",
+    "No rush. Look at everything before you decide."
+  ],
+  "tradingpost.rules.tiered": [
+    "Every card costs points. It's the HP on the card.",
+    "You've got {budget} points. Mix and match as many cards as fit.",
+    "Or go big: the biggest gifts cost all {budget}, so those come on their own."
+  ],
+  "tradingpost.rules.points": [
+    "Every card costs points, it's on the card.",
+    "You've got {budget} points. Spend them wisely."
+  ],
+  "tradingpost.rules.pickN": [
+    "You get {pickN} cards. Any {pickN}, they all count the same.",
+    "Choose carefully."
+  ],
+  "tradingpost.empty": [
+    "Your binder's empty. Go find some Poké Balls first."
+  ],
+  "tradingpost.done": [
+    "Good picks. Sending it over..."
+  ],
+  "tradingpost.done.party": [
+    "Good picks. I'll get these wrapped up for you.",
+    "...Hm. The lights are acting up again.",
+    "Actually, I think someone's waiting for you outside. Go on, I'll lock up."
+  ],
+  "credits.lines": [
+    "Made by",
+    "{author}",
+    "",
+    "For",
+    "{player}",
+    "",
+    "on his 21st",
+    "",
+    "Every ball and every card",
+    "was put here for you.",
+    "",
+    "Happy birthday.",
+    "",
+    "Thanks for playing."
+  ],
+  "npc.kid": [
+    "Kuya! Happy birthday. You're 21 now, so you're old. Sorry, I don't make the rules.",
+    "Someone hid Poké Balls all over Belleville. Not saying who. (It was Liezeil.)",
+    "There's something shiny by Silver Lake. Go get it before I do, kuya."
+  ],
+  "npc.kid.again": [
+    "Kuya, if you find snacks out there, half are mine.",
+    "Also, the lake's extra sparkly when it snows. Just saying."
+  ],
+  "npc.granny": [
+    "There he is! Twenty-one. I can't believe it.",
+    "Rutgers, Amazon, Adobe... I'm proud of you, anak.",
+    "Before you go anywhere, did you eat?"
+  ],
+  "npc.granny.again": [
+    "Tennis, skiing, work, school. Rest sometimes, okay?",
+    "Wear a jacket. And text me back."
+  ],
+  "npc.ranger": [
+    "Hey, birthday boy. Out here by yourself?",
+    "Most of the Poké Balls are just sitting out in the open. A few are hidden pretty well though.",
+    "I might know a thing or two. Here."
+  ],
+  "npc.ranger.again": [
+    "Need another hint? I got you."
+  ],
+  "npc.ranger.done": [
+    "You found all the hidden ones? Proud of you. Don't tell your sister I said that."
+  ],
+  "hint.ball-skydiving": [
+    "Check up in the trees. The tall ones.",
+    "Northwest part of the park. There's a pine by itself, look right beside it.",
+    "Northwest corner of the park: find the lone pine and look just to the right of it."
+  ],
+  "hint.ball-sony-rx100": [
+    "Good photos need a good view. The lake has one.",
+    "Follow the beach up to the far northeast corner of the lake, past the rocks.",
+    "Top-right corner of the lake. Walk the beach all the way up, past the lone tree."
+  ],
+  "hint.ball-ps5": [
+    "Some things are kept inside. Somebody's house has a secret.",
+    "Try the house that isn't yours. Look past the bookshelves.",
+    "In Liezeil's house, top-right corner. There's a little gap behind the bookshelves."
+  ],
+  "hint.zone.one": [
+    "There's still {n} Poké Ball left around {zone}."
+  ],
+  "hint.zone.many": [
+    "There are still {n} Poké Balls left around {zone}."
+  ],
+  "hint.zone.none": [
+    "{zone} is cleared. Nothing left there."
+  ],
+  "npc.professor": [
+    "Oh, Christian. Didn't expect to see you here outside of class.",
+    "Tennis, skiing, watches, gaming, traveling... you've got a lot going on.",
+    "Every Poké Ball has a card for something you'd probably like. Collect them, then pick your favorites at the Trading Post.",
+    "Press B to open your Binder whenever."
+  ],
+  "npc.professor.again": [
+    "Check the corners. Stuff hides in the corners.",
+    "And no, this doesn't count as extra credit."
+  ],
+  "npc.clerk": [
+    "Christian! Happy birthday, man. Why are you at work?",
+    "Even the warehouse is celebrating. Okay, not really, but I am.",
+    "The Trading Post opens once you find all {total} Poké Balls. It's east of the square."
+  ],
+  "npc.clerk.again": [
+    "Go enjoy your birthday. I'll cover your shift. (I won't.)"
+  ],
+  "npc.gamer": [
+    "Hold on, one more round. Okay, paused.",
+    "Happy birthday, by the way. Twenty-one, that's big.",
+    "Not saying there's a Poké Ball in here. But there might be a Poké Ball in here."
+  ],
+  "npc.gamer.again": [
+    "I've been stuck on this level for an hour. Don't watch."
+  ],
+  "sign.village": [
+    "Belleville, NJ. Population: you, a lot of snow, and some hidden Poké Balls."
+  ],
+  "sign.forest": [
+    "Belleville Park. Watch the branches."
+  ],
+  "sign.lake": [
+    "Silver Lake. Stuff washes up on the shore sometimes."
+  ],
+  "ball.locked": [
+    "This one's sparkling but it's not ready yet. Come back later."
+  ],
+  "tradingpost.locked": [
+    "It's locked. The sign says: 'Opens when every Poké Ball has been found.'",
+    "{left} left to find."
+  ],
+  "companion.happy": [
+    "Your partner's happy to be here."
+  ],
+  "npc.gf": [
+    "Hi, you found my house!",
+    "I made this whole game for you. Every ball, every card, all of it.",
+    "Big birthday, bigger boy, best boyfriend. Basically, be blessed."
+  ],
+  "npc.gf.again": [
+    "Go, go, go. Grab the goodies, get the gifts.",
+    "And no, I'm not telling you if one's hidden in here. Ask your father."
+  ],
+  "_comment_party": "Party epilogue (after the trade). party.<guestId> = first chat, .again = later chats, .pick.<giftId> = optional reaction if he picked that gift. party.gf is the finale: it ends with the wish, then the candles go out and the credits roll. {player} and {author} are filled in.",
+  "party.surprise": [
+    "SURPRISE!!! Happy 21st, {player}!",
+    "You didn't think we'd let you trade in your gifts and just walk home, did you?",
+    "Come say hi. And don't touch the cake yet."
+  ],
+  "party.gf": [
+    "You made it! Everyone's been hiding behind the Christmas tree for like an hour.",
+    "Okay. Before the cake. I wanted to say one thing.",
+    "Dearest dizon deserves dazzling, deluxe desirables.",
+    "Happy 21st. Now close your eyes and make a wish..."
+  ],
+  "party.gf.after": [
+    "I'm not telling you what I wished for. That's not how it works.",
+    "Go eat cake. It's your birthday."
+  ],
+  "party.gf.presents": [
+    "Okay, okay. Enough crying into the cake.",
+    "Presents time! Hold out your hands..."
+  ],
+  "party.gf.presentsDone": [
+    "That's all of them. Happy birthday, {player}.",
+    "Oh, and send me your list, so the real ones know where to go."
+  ],
+  "party.granny": [
+    "Anak! Twenty-one! Come here, let me look at you.",
+    "Did you eat? There's pancit next to the cake. I made too much on purpose."
+  ],
+  "party.granny.again": [
+    "Take some food home after. I already packed it."
+  ],
+  "party.ranger": [
+    "There's the birthday boy. You found every single ball, huh? Even the hidden ones.",
+    "Proud of you, son."
+  ],
+  "party.ranger.again": [
+    "Your mother made enough food for three parties. Help us out."
+  ],
+  "party.ranger.pick.skydiving": [
+    "Skydiving?! ...Okay. Send me a video. From the ground, after."
+  ],
+  "party.ranger.pick.golf-set": [
+    "Golf clubs. Good. Now I finally have someone to lose to."
+  ],
+  "party.kid": [
+    "KUYA! We got you SO good. Your face when the camera moved!",
+    "I was in charge of the confetti. You're welcome."
+  ],
+  "party.kid.again": [
+    "Can I have the first slice? It's your birthday, but I'm the youngest."
+  ],
+  "party.kid.pick.ps5": [
+    "You got the PS5?! I'm coming over. Every weekend. This is not a question."
+  ],
+  "party.kid.pick.meta-quest-3s": [
+    "VR?! Kuya, I call second turn. First turn is yours. Probably."
+  ],
+  "party.professor": [
+    "Christian. Happy birthday. Consider this the only party I'll ever attend on a weeknight.",
+    "The cake is ungraded. Enjoy it."
+  ],
+  "party.professor.again": [
+    "I'm told the punch is non-alcoholic. I'm choosing to believe that."
+  ],
+  "party.professor.pick.pokemon-chess-set": [
+    "A chess set? Good choice. Bring it to office hours. I'll even let you be white."
+  ],
+  "party.ivan": [
+    "Congrats on the trade! Closing up the shop was worth it for this.",
+    "Officially, the Trading Post is closed. Unofficially, I'm here for the cake."
+  ],
+  "party.ivan.again": [
+    "No refunds, no exchanges. Just birthday cake."
+  ],
+  "party.clerk": [
+    "Happy birthday, man! I told you I'd cover your shift.",
+    "...I did not cover your shift. But I'm here, that has to count."
+  ],
+  "party.clerk.again": [
+    "If anyone from work asks, we're doing inventory."
+  ],
+  "party.clerk.pick.monos-carry-on-pro": [
+    "New carry-on? Where are we going? I'm packing."
+  ],
+  "party.gamer": [
+    "Okay, I actually paused it this time. That's how much I love you, bro.",
+    "Happy 21st!"
+  ],
+  "party.gamer.again": [
+    "One round after cake? One. Maybe three."
+  ],
+  "party.gamer.pick.sports-jersey": [
+    "Nice jersey pick. Wear it to the next game night or it doesn't count."
+  ],
+  "party.pokemon.leafling": [
+    "Leafling's party hat has a leaf stuck to it. It refuses to let anyone fix it."
+  ],
+  "party.pokemon.embertail": [
+    "Embertail keeps looking at the candles. Very, very closely."
+  ],
+  "party.pokemon.dewdrop": [
+    "Dewdrop is guarding the punch bowl. Nobody knows why."
+  ],
+  "party.pokemon.snowbun": [
+    "A Snowbun! It hopped all the way in from the park for the party."
+  ],
+  "party.pokemon.chirp": [
+    "Chirp is singing along to the music. Mostly on key."
+  ],
+  "party.pokemon.fluff": [
+    "Fluff is extremely soft and extremely proud of its hat."
+  ],
+  "party.note": [
+    "'Gone to the party in the square! — {name}'"
+  ]
+}

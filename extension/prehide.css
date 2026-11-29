@@ -1,0 +1,43 @@
+/* Gift Mask pre-hiding (document_start). Owner: OBSERVER&ATTRS.
+   Fail-safe: while pending, the whole page is hidden; if masking failed, price candidates stay hidden.
+   opacity is used alongside visibility because a descendant can override visibility:visible but not
+   an ancestor's opacity.
+   Specificity: every rule carries :not(#gm-n0)...:not(#gm-n3) (+4 IDs, never matching an element we care
+   about) so a site rule like `#pdp .price{visibility:visible!important}` cannot beat it. Held elements also
+   get an inline `!important` (observer.js), which beats any stylesheet. */
+
+/* pending: nothing visible until the first full masking pass (markReady) or the safety timeout (failed). */
+html[data-gm-state="pending"]:not(#gm-n0):not(#gm-n1):not(#gm-n2):not(#gm-n3),
+html[data-gm-state="pending"]:not(#gm-n0):not(#gm-n1):not(#gm-n2):not(#gm-n3) body {
+  visibility: hidden !important;
+}
+html[data-gm-state="pending"]:not(#gm-n0):not(#gm-n1):not(#gm-n2):not(#gm-n3) body {
+  opacity: 0 !important;
+}
+
+/* failed: page visible, common price candidates hidden (layout kept). */
+html[data-gm-state="failed"] [class*="price" i]:not(#gm-n0):not(#gm-n1):not(#gm-n2):not(#gm-n3),
+html[data-gm-state="failed"] [data-price]:not(#gm-n0):not(#gm-n1):not(#gm-n2):not(#gm-n3),
+html[data-gm-state="failed"] [itemprop="price"]:not(#gm-n0):not(#gm-n1):not(#gm-n2):not(#gm-n3),
+html[data-gm-state="failed"] [itemprop="lowPrice"]:not(#gm-n0):not(#gm-n1):not(#gm-n2):not(#gm-n3),
+html[data-gm-state="failed"] [itemprop="highPrice"]:not(#gm-n0):not(#gm-n1):not(#gm-n2):not(#gm-n3),
+html[data-gm-state="failed"] .money:not(#gm-n0):not(#gm-n1):not(#gm-n2):not(#gm-n3),
+html[data-gm-state="failed"] .a-price:not(#gm-n0):not(#gm-n1):not(#gm-n2):not(#gm-n3),
+html[data-gm-state="failed"] [class*="amount" i]:not(#gm-n0):not(#gm-n1):not(#gm-n2):not(#gm-n3),
+html[data-gm-state="failed"] [class*="cost" i]:not(#gm-n0):not(#gm-n1):not(#gm-n2):not(#gm-n3),
+html[data-gm-state="failed"] [class*="total" i]:not(#gm-n0):not(#gm-n1):not(#gm-n2):not(#gm-n3),
+html[data-gm-state="failed"] [class*="subtotal" i]:not(#gm-n0):not(#gm-n1):not(#gm-n2):not(#gm-n3),
+html[data-gm-state="failed"] s:not(#gm-n0):not(#gm-n1):not(#gm-n2):not(#gm-n3),
+html[data-gm-state="failed"] del:not(#gm-n0):not(#gm-n1):not(#gm-n2):not(#gm-n3),
+html[data-gm-state="failed"] strike:not(#gm-n0):not(#gm-n1):not(#gm-n2):not(#gm-n3) {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* Per-element hold set by observer.js between a mutation and its debounced processing, and quarantine of
+   elements whose processing failed. Never applied to our own pills (observer skips them). Not scoped to a
+   state on purpose. The same rule is injected into every observed open shadow root. */
+[data-gm-pending]:not(#gm-n0):not(#gm-n1):not(#gm-n2):not(#gm-n3) {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}

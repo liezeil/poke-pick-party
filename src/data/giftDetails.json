@@ -1,0 +1,149 @@
+{
+  "lulu-pace-breaker": {
+    "tagline": "A do-everything running short with no liner, so you wear your own base layer.",
+    "about": "Lululemon's Pace Breaker is their go-to short for runs, gym sessions and everyday wear. This linerless 7\" version drops the built-in brief, so it pairs with whatever you like underneath. The fabric is light, sweat-wicking and four-way stretch, so it moves with you without clinging.",
+    "highlights": ["Linerless design: wear your own underlayer", "Lightweight, quick-drying four-way stretch fabric", "Zippered back pocket plus hand pockets", "Drawcord waistband for an adjustable fit", "Works for running, training or just hanging out"],
+    "specs": { "Inseam": "7 inches", "Colour": "True Navy", "Fit": "Classic fit" },
+    "store": "Lululemon"
+  },
+  "on-court-tank": {
+    "tagline": "A swingy, lightweight tennis tank from Swiss brand On.",
+    "about": "Made for the court, the Court Tank Swing is cut to keep your shoulders completely free through every serve and overhead. The fabric is light, breathable and dries fast, with a relaxed drape that stays out of the way when you are moving side to side.",
+    "highlights": ["Sleeveless cut for full freedom on serves and overheads", "Lightweight, breathable, quick-drying fabric", "Relaxed, swingy fit that doesn't cling", "Clean On branding, easy to wear off-court too"],
+    "specs": { "Colour": "White / Mulberry", "Category": "Men's tennis apparel" },
+    "store": "On"
+  },
+  "tennis-crewneck": {
+    "tagline": "A cozy French terry crewneck with a tennis graphic.",
+    "about": "A soft, mid-weight French terry sweatshirt from Lululemon in a classic (not slim, not boxy) fit. Smooth on the outside, looped on the inside, with a tennis-themed graphic. Easy to throw on after a match or for everyday wear.",
+    "highlights": ["Soft cotton-blend French terry", "Classic fit with room to layer", "Tennis graphic on the front", "Ribbed cuffs and hem"],
+    "specs": { "Fabric": "French terry", "Fit": "Classic fit", "Size": "L" },
+    "store": "Lululemon"
+  },
+  "red-light-mask": {
+    "tagline": "A wireless LED face mask for at-home red light therapy sessions.",
+    "about": "A flexible, rechargeable LED mask that shines red and near-infrared light on your face. People use red light therapy as part of a skincare routine for skin tone and texture. It's wireless, so you can wear it while relaxing, and sessions are short.",
+    "highlights": ["Red and near-infrared light modes", "Wireless and rechargeable, so no cord while you wear it", "Ergonomic, flexible fit with eye openings", "Built-in timer for short sessions"],
+    "specs": { "Power": "Rechargeable, wireless", "Use": "At-home skincare" },
+    "store": "Amazon"
+  },
+  "babolat-pure-drive": {
+    "tagline": "The latest generation of one of the best-selling racquets in tennis.",
+    "about": "The Pure Drive is Babolat's famous power racquet, used by players at every level. Generation 11 keeps the formula that made it popular: easy power, a big sweet spot and plenty of spin from an open string pattern, with refinements for a more comfortable feel on impact.",
+    "highlights": ["Easy, effortless power from the baseline", "Open 16x19 string pattern for spin", "Forgiving, generous sweet spot", "Updated frame tech for comfort and feel", "Classic Pure Drive blue look"],
+    "specs": { "Head size": "100 sq in", "Weight (unstrung)": "300 g", "String pattern": "16 x 19", "Length": "27 in" },
+    "store": "Midwest Racquet Sports"
+  },
+  "orient-bambino-v2": {
+    "tagline": "A dressy Japanese automatic watch with a rich red dial.",
+    "about": "The Orient Bambino is a classic dress watch with a domed crystal and vintage-inspired look. It's a mechanical automatic, so it winds itself as you wear it and never needs a battery. This Version 2 has the bordeaux (deep red) dial with applied hour markers.",
+    "highlights": ["Self-winding automatic Japanese movement, no battery", "Domed crystal for a vintage look", "Deep bordeaux red dial", "Leather strap", "Exhibition caseback shows the movement"],
+    "specs": { "Movement": "Orient automatic (in-house)", "Case size": "40.5 mm", "Dial": "Bordeaux red", "Strap": "Leather", "Water resistance": "30 m" },
+    "store": "Jomashop"
+  },
+  "monos-carry-on-pro": {
+    "tagline": "A hard-shell carry-on with a front laptop pocket.",
+    "about": "Monos makes minimalist luggage with a polycarbonate shell. The Carry-On Pro adds a front compartment you can open without unpacking, sized for a laptop and travel documents. It fits in overhead bins on most airlines.",
+    "highlights": ["Front pocket for laptop and documents", "Durable, lightweight polycarbonate shell", "Quiet 360-degree spinner wheels", "TSA-approved lock", "Compression system inside to keep packing tidy"],
+    "specs": { "Type": "Carry-on spinner", "Shell": "Polycarbonate", "Lock": "TSA-approved combination" },
+    "store": "Monos"
+  },
+  "hayabusa-t3-gloves": {
+    "tagline": "Top-rated boxing gloves built for comfort and wrist support.",
+    "about": "Hayabusa's T3 is one of the most popular training gloves around. It has a split-plate wrist closure that locks the wrist in place, layered foam that protects both your hands and your partner, and a lining that helps control sweat and odour.",
+    "highlights": ["Dual-X wrist closure for a locked-in fit", "Multi-layer foam padding", "Anti-microbial, moisture-wicking lining", "Good for bag work, pads and sparring"],
+    "specs": { "Type": "Boxing training gloves", "Closure": "Hook-and-loop wrist strap" },
+    "store": "Hayabusa"
+  },
+  "meta-quest-3s": {
+    "tagline": "A standalone VR headset, no PC or console needed.",
+    "about": "The Meta Quest 3S is an all-in-one headset: put it on and play. It does full virtual reality plus mixed reality, where games blend with the room around you using the colour passthrough cameras. Big library of games, fitness apps and social apps. This bundle includes a golf game.",
+    "highlights": ["Fully standalone: no PC, console or wires", "Mixed reality with full-colour passthrough", "Touch Plus controllers and hand tracking", "Huge game and fitness library", "Bundle includes Golf+ (TPC Sawgrass course)"],
+    "specs": { "Storage": "128 GB", "Included": "Headset, 2 controllers, charger" },
+    "store": "Best Buy"
+  },
+  "sports-jersey": {
+    "tagline": "A jersey of your choice: your team, your player.",
+    "about": "This one is open-ended. Pick any team and any player you want and it's yours. Official jerseys from all the major leagues.",
+    "highlights": ["Any team, any league", "Pick your favourite player (or your own name)", "Official licensed gear"],
+    "specs": { "Choice": "Team and player of your choice" },
+    "store": "Fanatics"
+  },
+  "dior-card-holder": {
+    "tagline": "A slim designer card holder with the CD Icon signature.",
+    "about": "A sleek, pocket-friendly card holder from Dior in black grained calfskin. It has slots on both sides and a centre pocket, with the CD Icon signature on the front. Thin enough for a front pocket.",
+    "highlights": ["Black grained calfskin leather", "Card slots on both sides", "Centre pocket for folded bills or receipts", "CD Icon signature", "Slim enough for a front pocket"],
+    "specs": { "Material": "Grained calfskin", "Colour": "Black" },
+    "store": "Dior"
+  },
+  "golf-set": {
+    "tagline": "A complete set of golf clubs, ready to take to the course.",
+    "about": "Wilson's Deep Red complete set has everything you need to start playing: driver, fairway wood, hybrid, irons, wedge and putter, plus a stand bag to carry them all. The clubs are designed to be forgiving, which makes the game easier and more fun.",
+    "highlights": ["Full set: woods, hybrid, irons, wedge, putter", "Forgiving designs that are easy to hit", "Stand bag with legs and carry straps", "Headcovers for the woods"],
+    "specs": { "Includes": "Clubs + stand bag", "Colour": "Deep Red" },
+    "store": "Wilson"
+  },
+  "ski-setup": {
+    "tagline": "Skis, bindings and boots: a full HEAD ski setup.",
+    "about": "A complete package from HEAD: Shape V2 R skis, Joy 9 SLR bindings and Cruise boots. The Shape is an easygoing on-piste ski that turns easily and stays stable, made for building skills and cruising groomers.",
+    "highlights": ["Complete setup: skis, bindings and boots", "Easy-turning on-piste ski", "Bindings come matched to the skis", "Comfortable Cruise boots"],
+    "specs": { "Skis": "HEAD Shape V2 R", "Bindings": "Joy 9 SLR", "Boots": "HEAD Cruise" },
+    "store": "Backcountry"
+  },
+  "arcteryx-beta-ar": {
+    "tagline": "A burly, fully waterproof GORE-TEX shell for any weather.",
+    "about": "The Beta AR (\"All Round\") is Arc'teryx's versatile hard shell. It's fully waterproof and windproof GORE-TEX PRO, with an adjustable helmet-compatible hood and pit zips for venting. Tough enough for the mountains, clean enough for everyday rain.",
+    "highlights": ["Waterproof, windproof, breathable GORE-TEX PRO", "Helmet-compatible StormHood", "Pit zips for venting when you heat up", "Durable for hiking, skiing and climbing", "Trim fit that layers over fleece or a puffy"],
+    "specs": { "Size": "Men's Medium", "Colour": "Solitude / Void", "Fabric": "GORE-TEX PRO" },
+    "store": "Arc'teryx"
+  },
+  "orient-star": {
+    "tagline": "Orient's premium line of automatic watches.",
+    "about": "Orient Star is the upscale range from Orient, Japan's long-running watchmaker. These automatics are known for fine finishing and a power reserve indicator on the dial, so you can see how much the watch has left in it.",
+    "highlights": ["Self-winding Japanese mechanical movement", "Power reserve indicator on the dial", "Sapphire crystal", "Premium finishing from Orient's top line"],
+    "specs": { "Movement": "Automatic (self-winding)", "Crystal": "Sapphire" },
+    "store": "Amazon"
+  },
+  "sony-rx100": {
+    "tagline": "A pocket-size camera with a big 1-inch sensor.",
+    "about": "The original Sony RX100 put a large 1-inch sensor and a bright Zeiss lens into a camera that fits in a pocket. Much better photos than a phone in low light, with real zoom and full manual control when you want it.",
+    "highlights": ["Large 1-inch 20.2 MP sensor", "Bright Zeiss f/1.8 zoom lens", "Full HD video", "Full manual controls plus easy auto mode", "Fits in a jeans pocket"],
+    "specs": { "Sensor": "1-inch, 20.2 MP", "Lens": "Zeiss 28-100 mm equiv., f/1.8-4.9", "Video": "1080p", "Condition": "Used" },
+    "store": "B&H Photo"
+  },
+  "ps5": {
+    "tagline": "The slimmer PlayStation 5, digital edition.",
+    "about": "The PS5 Slim is smaller and lighter than the original PS5 with the same performance: fast load times, 4K gaming and the DualSense controller with haptic feedback. The Digital Edition has no disc drive; games are downloaded from the PlayStation Store.",
+    "highlights": ["Ultra-fast SSD with near-instant loading", "4K gaming and ray tracing", "DualSense controller with haptics and adaptive triggers", "Smaller, lighter Slim design", "Digital games only (no disc drive)"],
+    "specs": { "Storage": "825 GB SSD", "Edition": "Digital (no disc drive)", "Included": "Console + DualSense controller" },
+    "store": "Best Buy"
+  },
+  "skydiving": {
+    "tagline": "Jump out of a plane, strapped to an expert instructor.",
+    "about": "A tandem skydive at Garden State Skydiving in New Jersey. You get a short training session, then ride up and jump attached to an experienced instructor who handles the parachute. Expect around a minute of freefall, then a calm canopy ride down with great views.",
+    "highlights": ["No experience needed: brief training on the day", "Jump with a certified tandem instructor", "Freefall, then a scenic parachute ride", "Optional photo and video packages"],
+    "specs": { "Location": "New Jersey", "Type": "Experience gift" },
+    "store": "Garden State Skydiving"
+  },
+  "pokemon-chess-set": {
+    "tagline": "A chess set where every piece is a Pokémon.",
+    "about": "An official Pokémon Center chess set. The pieces are sculpted Pokémon figures in two sides, on a themed board. A fun display piece that's also a real, playable chess set.",
+    "highlights": ["Official Pokémon Center product", "Sculpted Pokémon figures as chess pieces", "Themed board", "Playable and display-worthy"],
+    "specs": { "Players": "2", "Source": "Pokémon Center" },
+    "store": "Pokémon Center"
+  },
+  "catan-bundle": {
+    "tagline": "The classic trading-and-building board game, plus room for 6 players.",
+    "about": "In CATAN you collect resources, trade with other players and build roads and settlements on an island. This bundle includes the base game and the 5-6 player extension, so bigger groups can play.",
+    "highlights": ["Base game for 3-4 players", "5-6 player extension included", "Easy to learn, different every game", "Great for game nights"],
+    "specs": { "Players": "3-6 with extension", "Play time": "About 60-90 minutes", "Ages": "10+" },
+    "store": "Amazon"
+  },
+  "don-julio-1942": {
+    "tagline": "A celebrated añejo tequila in the iconic tall bottle.",
+    "about": "Don Julio 1942 is an añejo tequila aged at least two and a half years in American oak barrels. It's known for a smooth, warm flavour with notes of caramel, vanilla and chocolate. Usually sipped neat or on the rocks.",
+    "highlights": ["Añejo, aged at least 2.5 years in oak", "Smooth notes of caramel, vanilla and toasted oak", "Made from 100% blue Weber agave", "Signature tall bottle"],
+    "specs": { "Size": "850 ml", "Type": "Añejo tequila", "Origin": "Jalisco, Mexico" },
+    "store": "Total Wine"
+  }
+}

@@ -1,0 +1,97 @@
+/* Gift Mask: pill + mask styling (owner: DETECT&MASK). Pre-hide rules live in prehide.css. */
+
+/* Tier pill and "•••" mask: reset site styles so the pill keeps its shape anywhere. */
+.gm-pill[data-gm-pill],
+.gm-mask[data-gm-pill],
+span.gm-pill,
+span.gm-mask {
+  all: initial !important;
+  display: inline-block !important;
+  box-sizing: border-box !important;
+  margin: 0 0.15em !important;
+  padding: 0.05em 0.55em !important;
+  border: 1px solid #c9ccd1 !important;
+  border-radius: 999px !important;
+  background: #eef0f3 !important;
+  color: #2b2f36 !important;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 0.85em !important;
+  font-weight: 600 !important;
+  font-style: normal !important;
+  line-height: 1.2 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  white-space: nowrap !important;
+  vertical-align: baseline !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  filter: none !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  position: static !important;
+  float: none !important;
+  transform: none !important;
+  cursor: inherit !important;
+}
+
+/* Over budget: red tint. */
+span.gm-pill.gm-over {
+  background: #fde8e8 !important;
+  border-color: #f1a7a7 !important;
+  color: #a4161a !important;
+}
+
+/* "•••": neutral, slightly muted. */
+span.gm-mask {
+  color: #5c636e !important;
+  letter-spacing: 0.08em !important;
+}
+
+/* Tier 8 dimming: still clickable. */
+.gm-dim {
+  opacity: 0.4 !important;
+  transition: opacity 0.15s ease;
+}
+.gm-dim:hover {
+  opacity: 0.7 !important;
+}
+
+/* Price sliders, sort-by-price controls, price facets. */
+.gm-blur {
+  filter: blur(6px) !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+/* Hidden but keeps layout. */
+.gm-hide {
+  visibility: hidden !important;
+}
+
+/* ---- SITES: price filters, sliders, facets, BNPL widgets (added by SITES builder) ---- */
+/* Descendants of a blurred facet/slider must not take clicks either (site CSS may set pointer-events:auto
+   on handles/labels). Pills inside keep the parent's blur: filter applies to the whole subtree. */
+.gm-blur *,
+.gm-blur *::before,
+.gm-blur *::after {
+  pointer-events: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+/* Blur must not leak a clear copy through overflow (e.g. noUiSlider tooltips positioned outside the box). */
+.gm-blur .noUi-tooltip,
+.gm-blur [role="tooltip"] {
+  filter: blur(6px) !important;
+}
+/* Hidden widgets: descendants (incl. our pills, which force visibility:visible) stay invisible. */
+.gm-hide {
+  opacity: 0 !important;
+}
+.gm-hide * {
+  visibility: hidden !important;
+}

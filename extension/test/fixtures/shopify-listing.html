@@ -1,0 +1,66 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head><meta charset="utf-8"><title>Gifts – Cozy Knit Goods</title></head>
+<body class="template-collection">
+<div class="announcement-bar"><p>Free shipping on orders over $75</p></div>
+<nav class="header__inline-menu"><a href="/collections/gifts-under-100" id="t-under" class="header__menu-item">Gifts Under $100</a></nav>
+<main id="MainContent">
+<div class="facets-container">
+  <facet-filters-form class="facets small-hide">
+    <form id="FacetFiltersForm" class="facets__form">
+      <div id="FacetsWrapperDesktop" class="facets__wrapper">
+        <h2 class="facets__heading caption-large text-body">Filter:</h2>
+        <details id="Details-filter.v.availability-template--1__product-grid" class="disclosure-has-popup facets__disclosure js-filter" data-index="1">
+          <summary class="facets__summary caption-large focus-offset"><div><span>Availability</span></div></summary>
+          <div class="facets__display"><ul><li><label><input type="checkbox" name="filter.v.availability" value="1"> In stock (24)</label></li></ul></div>
+        </details>
+        <details id="Details-filter.v.price-template--1__product-grid" class="disclosure-has-popup facets__disclosure js-filter" data-index="2">
+          <summary class="facets__summary caption-large focus-offset"><div><span>Price</span></div></summary>
+          <div class="facets__display" id="t-pricebox">
+            <div class="facets__header"><span class="facets__selected">The highest price is $1,250.00</span> <a href="#" class="facets__reset link underlined-link">Reset</a></div>
+            <price-range class="facets__price">
+              <div class="field"><span class="field-currency">$</span><input class="field__input" name="filter.v.price.gte" id="Filter-Price-GTE" type="number" placeholder="0" min="0" max="1250.00"><label class="field__label" for="Filter-Price-GTE">From</label></div>
+              <span class="field-currency">$</span>
+              <div class="field"><span class="field-currency">$</span><input class="field__input" name="filter.v.price.lte" id="Filter-Price-LTE" type="number" placeholder="1250.00" min="0" max="1250.00"><label class="field__label" for="Filter-Price-LTE">To</label></div>
+            </price-range>
+          </div>
+        </details>
+      </div>
+      <div class="facet-filters sorting caption">
+        <label class="facet-filters__label" for="SortBy">Sort by:</label>
+        <select name="sort_by" class="facet-filters__sort select__select" id="SortBy"><option value="manual">Featured</option><option value="price-ascending">Price, low to high</option><option value="price-descending">Price, high to low</option></select>
+      </div>
+    </form>
+  </facet-filters-form>
+  <!-- price slider from a filter app (noUiSlider) -->
+  <div class="boost-pfs-filter-option boost-pfs-filter-option-range price-slider" id="t-slider">
+    <div class="boost-pfs-filter-option-title"><h3>Price</h3></div>
+    <div class="noUi-target noUi-ltr noUi-horizontal"><div class="noUi-base"><div class="noUi-origin"><div class="noUi-handle noUi-handle-lower" role="slider" aria-valuetext="$0.00" tabindex="0"><div class="noUi-tooltip">$0</div></div></div><div class="noUi-origin"><div class="noUi-handle noUi-handle-upper" role="slider" aria-valuetext="$1,250.00"><div class="noUi-tooltip">$1,250</div></div></div></div></div>
+  </div>
+</div>
+<div id="ProductGridContainer">
+  <ul id="product-grid" class="grid product-grid grid--2-col-tablet-down grid--4-col-desktop">
+    <li class="grid__item" id="t-card-normal"><div class="card-wrapper product-card-wrapper underline-links-hover">
+      <div class="card card--standard"><div class="card__content"><h3 class="card__heading"><a href="/products/scarf" class="full-unstyled-link" aria-label="Chunky Wool Scarf $58.00">Chunky Wool Scarf</a></h3>
+      <div class="price"><div class="price__container"><div class="price__regular"><span class="visually-hidden visually-hidden--inline">Regular price</span><span class="price-item price-item--regular" id="t-normal-price">$58.00 USD</span></div>
+      <div class="price__sale"><span class="visually-hidden visually-hidden--inline">Regular price</span><span><s class="price-item price-item--regular"></s></span><span class="visually-hidden visually-hidden--inline">Sale price</span><span class="price-item price-item--sale price-item--last">$58.00 USD</span></div></div></div></div></div></div></li>
+    <li class="grid__item" id="t-card-sale"><div class="card-wrapper product-card-wrapper">
+      <div class="card"><div class="card__content"><h3 class="card__heading">Hand-Knit Merino Throw</h3>
+      <div class="card__badge"><span class="badge badge--bottom-left color-accent-2">Sale</span></div>
+      <div class="price price--on-sale"><div class="price__container"><div class="price__regular"><span class="visually-hidden">Regular price</span><span class="price-item price-item--regular">$129.95 USD</span></div>
+      <div class="price__sale"><span class="visually-hidden">Regular price</span><span><s class="price-item price-item--regular" id="t-compare">$179.00 USD</s></span><span class="visually-hidden">Sale price</span><span class="price-item price-item--sale price-item--last" id="t-sale-price">$129.95 USD</span></div></div></div></div></div></div></li>
+    <li class="grid__item" id="t-card-over"><div class="card-wrapper product-card-wrapper">
+      <div class="card"><div class="card__content"><h3 class="card__heading">Hand-Loomed Wool Rug 8x10</h3>
+      <div class="price"><div class="price__container"><div class="price__regular"><span class="visually-hidden">Regular price</span><span class="price-item price-item--regular" id="t-over-price">$1,250.00 USD</span></div></div></div></div></div></div></li>
+    <li class="grid__item" id="t-card-from"><div class="card-wrapper product-card-wrapper">
+      <div class="card"><div class="card__content"><h3 class="card__heading">Alpaca Socks</h3>
+      <div class="price"><div class="price__container"><div class="price__regular"><span class="visually-hidden">Regular price</span><span class="price-item price-item--regular" id="t-from-price">From $24.00 USD</span></div></div></div></div></div></div></li>
+  </ul>
+</div>
+<section class="recently-viewed"><h2>Recently viewed</h2>
+  <div class="product-item" id="t-rv-over"><span class="product-item__title">Cashmere Coat</span> <span class="product-item__price money">$<!-- -->895.00</span></div>
+  <div class="product-item"><span class="product-item__title">Beanie</span> <span class="product-item__price money">$32.00</span></div>
+</section>
+</main>
+</body>
+</html>

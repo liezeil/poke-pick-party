@@ -1,0 +1,1 @@
+{"private":true,"type":"commonjs","description":"Test-only deps for Gift Mask. Not part of the extension.","scripts":{"test":"node run-all.js"},"devDependencies":{"jsdom":"^24.1.3"}}

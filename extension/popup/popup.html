@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Gift Mask</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Gift Mask</h1>
+    <span id="lockState" class="lock" title="Locked: changes need the passcode">Locked</span>
+  </header>
+
+  <p id="status" class="status" role="status" aria-live="polite">Loading…</p>
+
+  <!-- First run: set a passcode -->
+  <section id="setup" class="card" hidden>
+    <h2>Set a passcode</h2>
+    <p class="hint">Masking is already on. The passcode is needed to turn it off, peek, or change settings.</p>
+    <form id="setupForm" autocomplete="off">
+      <label>Passcode <input id="setupPass" type="password" minlength="4" required></label>
+      <label>Confirm <input id="setupConfirm" type="password" minlength="4" required></label>
+      <p id="setupError" class="error" role="alert"></p>
+      <button type="submit" class="primary">Save passcode</button>
+    </form>
+  </section>
+
+  <!-- Inline passcode prompt (resolves one pending action) -->
+  <section id="prompt" class="card prompt" hidden>
+    <h2 id="promptTitle">Enter passcode</h2>
+    <form id="promptForm" autocomplete="off">
+      <input id="promptPass" type="password" aria-label="Passcode" required>
+      <p id="promptError" class="error" role="alert"></p>
+      <div class="row">
+        <button type="submit" class="primary" id="promptOk">Unlock</button>
+        <button type="button" id="promptCancel">Cancel</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Change passcode (after unlock) -->
+  <section id="change" class="card" hidden>
+    <h2>Change passcode</h2>
+    <form id="changeForm" autocomplete="off">
+      <label>New passcode <input id="changePass" type="password" minlength="4" required></label>
+      <label>Confirm <input id="changeConfirm" type="password" minlength="4" required></label>
+      <p id="changeError" class="error" role="alert"></p>
+      <div class="row">
+        <button type="submit" class="primary">Save</button>
+        <button type="button" id="changeCancel">Cancel</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Main controls -->
+  <main id="main" hidden>
+    <label class="switch-row">
+      <span>Masking (all sites)</span>
+      <input id="master" type="checkbox" role="switch">
+    </label>
+    <label class="switch-row">
+      <span id="siteLabel">This site</span>
+      <input id="site" type="checkbox" role="switch">
+    </label>
+    <label class="switch-row">
+      <span>Dim over-budget items</span>
+      <input id="dim" type="checkbox" role="switch">
+    </label>
+
+    <div class="row actions">
+      <button type="button" id="peek" class="primary">Peek</button>
+      <button type="button" id="legendBtn">Tier legend</button>
+    </div>
+    <div id="legendSlot"></div>
+    <button type="button" id="changeBtn" class="link">Change passcode</button>
+  </main>
+
+  <script src="../src/consts.js"></script>
+  <script src="../src/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

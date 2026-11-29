@@ -1,0 +1,135 @@
+# ARCHITECTURE
+
+Single source of truth for all agents. Changes require a note in DECISIONS.md.
+
+## Stack
+Phaser 3 + Vite, vanilla JS ES modules. No other game framework. No external assets (art and audio synthesized in code). `base: './'` in vite.config.js so `dist/` works from any static host.
+
+## Folder layout (final)
+All builder agents are done; any file may be edited. The historical owner is kept in brackets for context.
+
+```
+index.html, package.json, vite.config.js      build setup (relative base)
+scripts/                                       validate-gifts.mjs, test-trade.mjs, validate-world.mjs (node, no browser); `npm run check` runs all three
+src/main.js                                    registers scenes; debug hooks only in dev or with ?debug=1
+src/config/constants.js                        every tunable number / enum (no magic numbers elsewhere)
+src/data/gifts.json                            the gift list (do not restructure; see README)
+src/data/config.json, dialogue.json            all author-editable settings and text
+src/systems/                                   EventBus, SaveSystem, InputSystem, SceneRouter, AudioSystem, CardSystem,
+                                               DialogueSystem, TradeSystem, GiftValidator, ExportSystem, UiText
+src/scenes/                                    Boot (+DataError), Title, Intro, World, Interior, Binder, TradingPost, Redeem, Credits
+src/entities/                                  MapScene (shared base for World + Interior), Player, Npc, Companion, PokeBall, Weather, debug (?debug=1 only)
+src/maps/                                      pure-data map generators (village, interiors, mapUtil, index) importable by node
+src/ui/                                        UiLayer (overlay scene), Hud, DialogueBox, CardView, CardReveal, Menu, TradeUi, artBridge, uiDemo (dev only)
+src/art/                                       procedural textures (tiles, characters, creatures, objects, cards, giftArt, particles, palettes, keys)
+src/audio/                                     synth.js (voices + SFX recipes), musicData.js (music as data)
+```
+`World` and `Interior` are thin subclasses of `src/entities/MapScene.js`, which holds movement, collision, interaction, doors, balls, NPC talk and zone music.
+
+## Scenes and flow
+Boot (generate textures via art/, validate data, load save) -> Title -> Intro (Professor Fir, customize, starter) -> World <-> Interior(s) ; World/UI overlays: Binder, Pause Menu (Menu), DialogueBox ; TradingPost -> Redeem -> Credits. With the party on, TradingPost -> village surprise -> cake finale -> presents in town (CardReveal present mode) + copy/download list -> Credits (T/Enter back to town). Once save.trade.redeemed is set, the village is the party epilogue (entities/Party.js + systems/PartySystem.js, config.party), and Title "Continue" goes to World.
+
+## EventBus (src/systems/EventBus.js)
+A single shared `Phaser.Events.EventEmitter` exported as `bus`, plus `EVT` constants object (in constants.js). Scenes never call each other's methods; they emit/listen. Canonical events:
+- `ball:opened {ballId, giftId}`  `card:collected {giftId}`  `save:changed`
+- `scene:go {key, data}`  (SceneRouter helper in ENGINE)
+- `dialogue:start {lines|id}`  `dialogue:end`
+- `ui:openBinder`  `ui:openPause`  `ui:closeOverlay`
+- `audio:sfx {name}`  `audio:music {name}`  `audio:mute {muted}`
+- `trade:confirmed {giftIds}`  `game:redeemed`
+Add new ones to EVT in constants.js with a comment.
+
+## Save schema (localStorage key `pokePickParty.save.v1`, via SaveSystem)
+```
+{ version:1, player:{name,hairColor,hoodieColor,starter}, intro:{done:bool},
+  openedBalls:[ballId], collected:[giftId], miniGamesDone:[id], npcFlags:{},
+  world:{map,x,y}, settings:{muted:bool}, trade:{picks:[giftId], redeemed:bool, redeemedAt:iso} }
+```
+SaveSystem API: `load()`, `get()`, `update(fn)` (mutates + persists + emits save:changed), `reset()`, `hasSave()`. Corrupt/old-version data -> safe fresh save, never a crash.
+
+## Input (InputSystem)
+Per-scene helper: `new InputSystem(scene)` exposing `move` vector (WASD/arrows), `justPressed('interact'|'pause'|'binder'|'mute'|'cancel'|'confirm')`, and `lock()/unlock()`. Interact = E or Space; pause = Esc; binder = Tab or B; mute = M. Prevent default on Tab.
+
+## Rendering
+Game 1280x720 internal, `pixelArt:true`, `roundPixels:true`, Scale.FIT + CENTER_BOTH (letterbox). World tiles are 16x16 drawn at ZOOM=4 camera zoom (see constants: `TILE=16`, `WORLD_ZOOM=4`... ENGINE may tune). UI is drawn in screen space at 1280x720 with readable fonts (>=16px, use a pixel-friendly monospace stack; no external fonts).
+
+## Art module contract (src/art/)
+`src/art/index.js` exports `generateAllTextures(scene)` called once in Boot, and `PALETTE`. All textures are keyed strings in `TEX` constants (src/art/keys.js). ART defines the keys FIRST (stub phase) so WORLD/UI can reference them. Player textures are re-generated by `makePlayerTextures(scene, {hairColor, hoodieColor})`. Everything is procedural from palette-indexed string/array bitmaps drawn into canvas textures. Swapping to PNGs later = replace the generator for a key.
+
+## Data contracts
+- gifts.json: given; validated by GiftValidator at Boot; failure shows an on-screen error scene naming the bad entry.
+- config.json: sections `meta`, `tradeIn` {mode:'tiered'|'pickN'|'points', budget, pickN}, `unlockTradingPostEarly`, `releaseSchedule`, `types` (color+icon per type), `rarities` (border color, shimmer bool), `palette`, `author`, `balls` (positions: id, giftId, map, tx, ty, hidden, hintNpc), `npcs`, `maps`. Every key has an adjacent `_comment`.
+- dialogue.json: keyed by id: `{ "professor.intro": ["line", ...], ... }`; NPC entries reference ids. Includes `redeem.message` placeholder.
+- Ball and NPC positions are in data (config.json `balls` / `npcs`), tile coordinates, validated by a WORLD test that every position is walkable and reachable (BFS from spawn).
+
+## Style rules
+No magic numbers (constants.js). Comment non-obvious logic. Scenes communicate via EventBus/systems. Prices/notes never rendered on cards or in the world; url only via the Binder photo side (CardView.setPhotoSide).
+
+## Engine notes
+APIs other agents code against. Everything lives in `src/`.
+
+- **constants.js**: `GAME_WIDTH/HEIGHT` (1280x720), `TILE`, `WORLD_ZOOM`, `SAVE_KEY`, `SCENE.*` (BOOT, TITLE, INTRO, WORLD, INTERIOR, BINDER, TRADING_POST, REDEEM, CREDITS, ERROR), `EVT.*` (names above plus `userGesture: 'user:gesture'`; keys are camelCase: `EVT.sceneGo`, `EVT.openPause`, `EVT.openBinder`, `EVT.closeOverlay`, `EVT.sfx`, `EVT.music`, `EVT.mute`, `EVT.ballOpened`, `EVT.cardCollected`, `EVT.saveChanged`, `EVT.dialogueStart/End`, `EVT.tradeConfirmed`, `EVT.redeemed`), `INPUT_ACTIONS`, `MOVE_KEYS`, `DEPTH.*`, `FONT_FAMILY`, `FONT_SIZE.{small16,body22,large32,title64}`, `COLORS`, `FADE_MS`, `HAIR_COLORS`, `HOODIE_COLORS`. Append your own section at the bottom.
+- **EventBus.js**: `import { bus, EVT } from '../systems/EventBus.js'`. `bus` is a Phaser EventEmitter (`on/once/off/emit`). Remove your listeners on scene shutdown.
+- **SaveSystem.js**: `SaveSystem.load()`, `.get()` (live object, read-only by convention), `.update(fn)` (fn mutates the save; persists, emits `EVT.saveChanged`), `.reset()`, `.hasSave()` (true only if a save exists on disk). Missing keys are filled from defaults; corrupt or other-version data becomes a fresh save. localStorage failures are swallowed (game runs from memory).
+- **InputSystem.js**: `const input = new InputSystem(this)` in `create()` (cleans itself up on scene shutdown). `input.move` (normalized Vector2, zero when locked), `input.justPressed(action)` with actions `interact|pause|binder|mute|cancel|confirm|left|right|up|down`, `input.lock()/unlock()` (unlock discards presses made during lock), `input.locked`. Presses are edge flags set on keydown, polled once per action per frame (consumed when read). The first key/pointer input on the page emits `EVT.userGesture` once (AUDIO starts its AudioContext there).
+- **SceneRouter.js**: emit `bus.emit(EVT.sceneGo, {key, data})` for a full scene swap with a fade (`FADE_MS`). It fades out every active scene's camera (content scene and the UiLayer HUD), waits for the content scene to go black, swaps scenes after the frame ends (`poststep`), and fades the new scene in. Data goes to `init/create` via `this.scene.settings.data`. Overlay scenes (Binder, Pause) should be launched by their owner with `scene.launch` / `scene.pause`, not via scene:go. `fadeInScene(scene)` is an optional manual fade-in.
+- **UiText.js**: `makeText(scene, x, y, str, size, {origin:[x,y], depth, ...phaserTextStyle})`; applies the font stack and clamps size to >=16.
+- **Registry data** (set by Boot): `this.registry.get('config' | 'gifts' | 'dialogue')`.
+- **Boot hooks**: if `src/art/index.js` exists, Boot awaits `generateAllTextures(scene)`. If `src/systems/GiftValidator.js` exists, Boot calls `validateGifts(gifts, config)` (or named `validate`, or the default export) BEFORE art; any thrown Error is shown by the red `DataError` scene (`SCENE.ERROR`). Boot also makes the `engine-snow` texture.
+- **Intro** writes `player.{hairColor,hoodieColor,starter}` and `intro.done`, then `scene:go -> World`. Title `Continue` always goes to World (after the trade that is the party epilogue). Title also toggles `settings.muted` on M and emits `EVT.mute {muted}` (AUDIO should apply it).
+- World emits `EVT.openPause` on Esc. Debug handle `window.__game` exists only in dev builds or with `?debug=1`.
+- Phaser is pinned to 3.90.x (Phaser 4 is out; deliberately not used).
+
+## Art notes
+Owner: ART (`src/art/*`). Import keys from `src/art/keys.js` (pure data, no Phaser): `TEX`, `ANIM`, `TILE_ID`, `SOLID_TILES`, `TILE_ANIM`, `BUILDINGS`, `EMOTE`, `BALL`, `CHAR_W/H`, `CARD`, `DIRS`, `NPC_IDS`, ... Textures exist after Boot's `generateAllTextures`. Everything procedural, no image files.
+- **Tiles**: `TEX.tiles` is a 16-col, 16x16-frame atlas; frame number = `TILE_ID.<NAME>` (e.g. `TILE_ID.GRASS_A`, `WATER_0..3`, `TALL_GRASS_RUSTLE`, `HOUSE_ROOF_TL`, `FLOOR_WOOD_A`, `RUG_C` ...). Use as tileset: `map.addTilesetImage('tiles', TEX.tiles, 16, 16)`. `SOLID_TILES` is a Set of default-blocking ids. Water animation: `TILE_ANIM.water`, or call `animateTilemapLayer(scene, layer)` from `src/art/index.js`.
+- **Characters**: `TEX.player` / `TEX.npc(id)` (`NPC_IDS`: professor, kid, granny, ranger, clerk, gamer): 16x24 frames, rows = `DIRS` (down,left,right,up), col 0 idle, cols 1-4 walk. Anims `ANIM.walk(TEX.player, dir)` / `ANIM.idle(...)`. Origin (0.5, 1). `makePlayerTextures(scene, {hairColor, hoodieColor})` regenerates the player sheet and anims (call after customization; safe to repeat).
+- **Creatures**: `TEX.starter(id)` (32x32, 2 frames, `ANIM.starterIdle(id)`), `TEX.wild(id)` (16x16, `ANIM.wildIdle(id)`).
+- **Objects**: `TEX.tree/treeSnow/pine/pineSnow` (32x48), `TEX.xmasTree` (48x64, 2 frames), `TEX.lights`, `TEX.lamp`, `TEX.building(kind)` + `BUILDINGS[kind]` {w,h,doorTx,doorTy} in tiles (top-left origin; only the door tile is walkable).
+- **Emotes/balls**: `TEX.emotes` frames `EMOTE.*`; `TEX.ball` frames `BALL.*` with anims `ANIM.ballShake/ballOpen/ballLocked`.
+- **FX**: `createSnowEmitter(scene, opts)`, `createSparkleBurst(scene, x, y, tier)`, `createConfetti(scene, opts)` in `src/art/particles.js` (re-exported by index.js).
+- **Cards**: `TEX.cardFrame(rarity)`, `TEX.cardBack`, `TEX.holo`, `TEX.typeIcon(type)`, `TEX.typeBadge(type)`; `CARD` holds geometry (art window 192x192 at 24,64; text area y 268..304). `ensureGiftIllustration(scene, gift)` returns the texture key (64x64; draw at scale 3 in the art window, then the frame on top).
+
+## Audio notes
+Owner: AUDIO. Files: `src/systems/AudioSystem.js` (engine, bus wiring, sequencer), `src/audio/synth.js` (voices, SFX recipes), `src/audio/musicData.js` (music as data). Pure Web Audio, no files. `main.js` imports the system once; it self-initializes.
+
+**API** (`import { audio, MUSIC, SFX, sfxForRarity } from '../systems/AudioSystem.js'`): `audio.init()` (idempotent), `resume()`, `playMusic(name)`, `stopMusic()`, `playSfx(name)`, `setMuted(b)`, `toggleMute()`, `isMuted()`. Or just use the bus: `bus.emit(EVT.sfx, {name})`, `bus.emit(EVT.music, {name})` (no name = stop), `bus.emit(EVT.mute, {muted})`. Unknown names `console.warn` and are ignored.
+
+**Autoplay**: no AudioContext exists until `EVT.userGesture` (or a pointerdown/keydown the system sees itself). `playMusic` before that is remembered and starts at the gesture; SFX before it are dropped. Changing track crossfades (0.8s in, 0.6s out); asking for the current track is a no-op.
+
+**Mute**: master gain ramps to 0, the sequencer keeps running so music keeps its place. Loaded from `settings.muted` at init. A global `m` key listener toggles; it waits 120 ms and does nothing if a scene already emitted `EVT.mute` in that window, so Title's own handler (toggle + emit) and the global one never double-toggle. Scenes with no M handling get mute for free. Persisting: `setMuted` writes `settings.muted` via SaveSystem.
+
+**MUSIC names**: `title`, `village` (3 parts, ~96s before exact repeat), `forest` (2 parts), `lake`, `interior`, `tradingpost` (2 parts), `redeem` (fanfare once, then warm loop), `party` (village tune at 128 bpm with a dance beat, plays in downtown during the epilogue). Suggested: Title->title, World->village (forest/lake by area), Interior->interior, TradingPost->tradingpost, Redeem->redeem.
+
+**SFX names**: `step`, `stepGrass`, `interact`, `blip` (call per typed char), `ballShake`, `ballOpen`, `cardCommon`, `cardRare`, `cardUltra`, `cardSecret`, `cardFlip`, `uiMove`, `uiClick`, `confirm`, `error`, `undo`, `chirp` (companion happy), `door`, `muteOn`, `muteOff`, `confetti`. `sfxForRarity('Ultra Rare')` maps config rarity names to the card reveal sfx. Same-name sfx are rate-limited to one per 25 ms.
+
+**Editing music** (`musicData.js`): step = eighth note, bar = 8 steps; channel `seq` = array of bar strings, tokens `Note[:steps]` (`E5:2 G5 _:2`), drums `k s h j` (`j` = sleigh bells). Waves `p125 p25 p50 tri sine`. Each channel loops on its own length. Every bar string must sum to 8 steps (checked by the verification script).
+
+**Mix**: music bus 0.12, sfx bus 0.8, then a compressor. Offline-render peaks: music 0.09-0.22, sfx up to ~0.6 (secret rare). Human listening pass still needed for taste and balance.
+
+## UI notes
+Owner: CARDS&UI (`src/ui/*`, `src/systems/CardSystem.js`, `DialogueSystem.js`, `src/scenes/Binder.js`).
+- **UiLayer** (`SCENE UI_SCENE_KEY='UiLayer'`, src/ui/UiLayer.js): all UI (Hud, dialogue, card reveal, pause menu, toasts) is drawn in this plain 1280x720 overlay scene, added/launched on demand by `ensureUi(scene)` (no main.js registration needed), so World's zoomed camera never affects it. Modals form a stack; only the top modal gets input (so Esc/E never double-fire). The SceneRouter stops it on `scene:go`; it relaunches on next use.
+- **Input locking**: callers need NOT lock anything. Every helper finds the caller's `InputSystem` (any property holding one) and locks it while a modal is up, unlocking ~120ms after close. Pass `{input}` in opts to override.
+- **Hud**: `const hud = new Hud(this)` in World/Interior `create()`; `hud.toast('Binder updated!')`; auto-destroys on scene shutdown. The Hud also listens to `EVT.openPause` / `EVT.openBinder` and opens the matching overlay for that scene, so World just does `bus.emit(EVT.openPause)` on Esc and `bus.emit(EVT.openBinder)` on Tab/B (or calls the helpers directly; both are guarded against double-open).
+- **Reveal**: `await playCardReveal(this, gift)` (src/ui/CardReveal.js) -> `{gift, isNew}`. It calls `CardSystem.collect(gift.id)` when the card flips (idempotent). Show 'New!' vs 'Already in your binder'. Dismiss with E/Space/Enter/click.
+- **Dialogue**: `DialogueSystem.say(scene, 'Speaker', ['line',...], {portrait?})` / `sayId(scene, 'Speaker', 'dialogue.id')` return Promises; calls queue. Emits `dialogue:start`/`dialogue:end`, SFX 'blip'.
+- **Binder**: `openBinder(scene)` (src/scenes/Binder.js) pauses the caller, launches the 'Binder' overlay, resumes + unlocks on close (Esc/Tab/B/Backspace). Q/E cycle type filter, arrows move, Enter/Space inspect.
+- **Pause**: `openPauseMenu(scene)` (src/ui/Menu.js): Resume / Binder / Sound / Settings -> Reset save... (confirm, default No) -> `SaveSystem.reset()` + `scene:go Title`. Pauses the caller scene.
+- **CardSystem**: `getAllGifts, getGift, isCollected, getCollected, getTotal, getCollectedCount, collect(id) (emits card:collected), getTypes, countsByType, typeInfo, rarityInfo, rarityTier, getRarities, filterByType, sortBy`.
+- Price and notes are never rendered; url only as the Open link button on the photo side (photos load in Boot via src/ui/giftPhotos.js). Dev preview (only under `npm run dev`): `?uidemo=1` (src/ui/uiDemo.js; keys 1-4 reveal, D dialogue, P pause, B binder, G grant all, X clear).
+
+## World notes
+Owner: WORLD. `World` (village) and `Interior` (houses, lab, Rest Stop, Pixel Arcade) are thin subclasses of `src/entities/MapScene.js`; the Trading Post is only a door (`scene:go TradingPost`, locked until all balls are opened or `unlockTradingPostEarly`).
+- **Maps** (`src/maps/*`, pure data, no Phaser, importable in node): `getMap(id)` -> `{w,h,ground,decor,solid,buildings,objects,doors,zones,interact,spawn}`. Ids: `village`, `house_his`, `house_mine`, `lab`, `center`, `arcade`. `zoneAt(map,tx,ty)` gives `village|forest|lake` (interiors: map id). Village `POINTS` (src/maps/village.js) must list the village ball/NPC tiles so random trees never block them (validated).
+- **Data**: `config.json` `balls`, `npcs` (`hintFor` = hidden ball ids with progressive hints `hint.<ballId>` = 3 strings; `hintZone` = zone whose unopened visible balls the NPC counts), `maps` (names/music, village zones), `world` {snow, dayNightTint: false|'auto'|'dusk'|'night', lights}. NPC text: `<dialogueId>` first visit, `<dialogueId>.again` later, `<dialogueId>.done` for hint NPCs. `{total}`, `{n}`, `{zone}` placeholders are filled in World.
+- **Save**: `world {map,x,y}` (px, feet position) is written every ~2s while moving and at every door; Title Continue -> World bounces to Interior if the saved map is an interior. `openedBalls` is written after the card reveal.
+- **Validation**: `npm run validate:world` (BFS over maps incl. doors, one ball per gift, hidden == Secret Rare, doors have return doors, unique tiles).
+- **Debug**: `?debug=1` exposes `window.__dbg` (`tp(tx,ty)`, `goto(map,tx,ty)`, `ball(i)`, `openAll(n)`, `unlockPost()`, `state()`), see src/entities/debug.js.
+
+## Release/polish notes
+- Toasts: Hud keeps one toast at a time; a new toast replaces the previous (zone names no longer overlap).
+- Camera: `WORLD.CAM_LERP = 1` (locked follow) plus `roundPixels` avoids sub-pixel shimmer at 4x zoom.
+- Dialogue lines are pre-wrapped before typing so words do not jump rows while typing.
+- Audio: Title and Intro play `title`; World picks music per zone (`village`/`forest`/`lake`); interiors `interior`; Trading Post `tradingpost`; Redeem `redeem`; Credits `title`. Nothing sounds before the first key press; mute persists in `settings.muted` and `M` works everywhere (global listener).
+- Placeholders to fill: see README "Placeholders".

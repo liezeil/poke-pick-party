@@ -1,0 +1,15 @@
+{
+  "currency": "USD",
+  "maxAllowedTier": 7,
+  "singleGiftTier": 4,
+  "tiers": [
+    {"tier":1,"min":0,"max":50,"label":"Tier 1"},
+    {"tier":2,"min":50,"max":100,"label":"Tier 2"},
+    {"tier":3,"min":100,"max":150,"label":"Tier 3"},
+    {"tier":4,"min":150,"max":200,"label":"Tier 4"},
+    {"tier":5,"min":200,"max":300,"label":"Tier 5"},
+    {"tier":6,"min":300,"max":450,"label":"Tier 6"},
+    {"tier":7,"min":450,"max":650,"label":"Tier 7"},
+    {"tier":8,"min":650,"max":null,"label":"Over budget","overBudget":true}
+  ]
+}

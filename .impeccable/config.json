@@ -1,0 +1,296 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/lululemon-cart.html"
+        ],
+        "createdAt": "2026-11-27T23:51:46.955Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/lululemon-cart.html"
+        ],
+        "createdAt": "2026-11-27T23:51:46.966Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/lululemon-product.html"
+        ],
+        "createdAt": "2026-11-27T23:51:46.977Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/arcteryx-product.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.328Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/arcteryx-product.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.357Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/arcteryx-product.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.378Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/on-cart.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.390Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/on-cart.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.403Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/on-cart.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.418Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/on-listing.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.432Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/on-listing.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.451Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/on-listing.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.469Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/on-product.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.480Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/on-product.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.498Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/on-product.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.519Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/shopify-cart.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.541Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/shopify-cart.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.555Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/shopify-cart.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.570Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/shopify-listing.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.597Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/shopify-listing.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.614Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/shopify-listing.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.628Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/shopify-product.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.647Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/shopify-product.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.660Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/shopify-product.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.673Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/amazon-cart.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.685Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/amazon-cart.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.696Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/amazon-cart.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.707Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/amazon-product.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.720Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/amazon-product.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.731Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/amazon-product.html"
+        ],
+        "createdAt": "2026-11-27T23:56:15.746Z",
+        "reason": "Claude triage: extension/test fixtures are mock retailer pages for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "marketing-buzzword",
+        "value": "*",
+        "files": [
+          "extension/test/fixtures/amazon-product.html"
+        ],
+        "createdAt": "2026-11-27T23:56:20.239Z",
+        "reason": "Claude triage: copy in a mock retailer fixture for price-masking tests, not shipped UI"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/giftPage.css"
+        ],
+        "createdAt": "2026-11-29T16:33:37.422Z",
+        "reason": "Claude: .media border is the full-height divider between the photo and text columns of a split card (becomes a bottom divider on mobile), not a side-tab accent on a card"
+      }
+    ]
+  }
+}

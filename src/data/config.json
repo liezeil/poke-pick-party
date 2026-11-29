@@ -1,0 +1,153 @@
+{
+  "_comment": "Master tunables (see README.md > Editing the game). Every section has a _comment. Edit freely; no code changes needed.",
+  "meta": {
+    "_comment": "Names shown in-game.",
+    "playerName": "Christian",
+    "_comment_playerName": "Shown in dialogue, on the Redeem screen and used for the download file name (christian-picks.md).",
+    "gameTitle": "Poké Pick Party",
+    "_comment_gameTitle": "Title screen headline.",
+    "subtitle": "A 21st Birthday Adventure",
+    "_comment_subtitle": "Line under the title.",
+    "authorName": "Liezeil",
+    "_comment_authorName": "Your name: shown on the Title screen and in the Credits ('Made with love by')."
+  },
+  "tradeIn": {
+    "_comment": "mode: 'tiered' (budget points, each card's cost field), 'pickN' (choose any N cards), 'points' (budget points, every card costs its cost). budget is used by tiered/points, pickN by pickN.",
+    "mode": "tiered",
+    "_comment_mode": "tiered/points: spend `budget` points, each card costs its own `cost` from gifts.json (set by rarity). pickN: choose `pickN` cards, cost ignored.",
+    "budget": 10,
+    "_comment_budget": "Points to spend (tiered/points modes only). Card costs are capped at 10. Cards that cost 10 they use the whole budget, so they can only be picked alone. Total cost of all cards is 128; the validator warns if budget exceeds it.",
+    "pickN": 3,
+    "_comment_pickN": "How many cards he may keep (pickN mode only)."
+  },
+  "tradingPost": {
+    "_comment": "The shopkeeper behind the Trading Post counter (also a party guest, see party.guests 'from').",
+    "clerkName": "Clerk Ivan",
+    "_comment_clerkName": "Speaker name shown in the Trading Post dialogue box.",
+    "clerkSprite": "shopkeeper",
+    "_comment_clerkSprite": "NPC look id (src/art/characters.js NPC_LOOKS): 'shopkeeper' = glasses + shop apron."
+  },
+  "party": {
+    "_comment": "Post-trade epilogue: once he trades, the village becomes a surprise birthday party. Lines are dialogue.json party.*.",
+    "enabled": true,
+    "tint": "dusk",
+    "_comment_tint": "Screen tint over the village during the party: false | 'dusk' | 'night' | 'auto'.",
+    "music": "party",
+    "focus": {"tx": 25, "ty": 27},
+    "_comment_focus": "Tile the camera pans to for the SURPRISE! and where fireworks go up (the plaza, between tree and cake).",
+    "surpriseText": "SURPRISE!",
+    "surpriseSpeaker": "Everyone",
+    "finaleText": "Happy 21st, {player}!",
+    "guests": [
+      {"id": "gf", "tx": 29, "ty": 28, "facing": "left", "finale": true},
+      {"id": "granny", "tx": 26, "ty": 30, "facing": "up"},
+      {"id": "ranger", "tx": 22, "ty": 30, "facing": "up"},
+      {"id": "kid", "tx": 24, "ty": 30, "facing": "up"},
+      {"id": "professor", "tx": 21, "ty": 26, "facing": "down"},
+      {"id": "ivan", "from": "tradingPost", "tx": 23, "ty": 25, "facing": "down"},
+      {"id": "clerk", "tx": 26, "ty": 25, "facing": "down"},
+      {"id": "gamer", "tx": 28, "ty": 25, "facing": "down"}
+    ],
+    "_comment_guests": "Who stands where. id = an NPC from npcs (keeps its name + look), or from: 'tradingPost' (Clerk Ivan). Dialogue: 'party.<id>' first chat, 'party.<id>.again' after, optional 'party.<id>.pick.<giftId>' reacts to one of his picks. finale: true = talking to them plays 'party.<id>' then blows out the candles and rolls the credits ('party.<id>.after' once it's done).",
+    "pokemon": [
+      {"id": "leafling", "tx": 21, "ty": 28},
+      {"id": "embertail", "tx": 26, "ty": 27},
+      {"id": "dewdrop", "tx": 28, "ty": 29},
+      {"id": "snowbun", "name": "Snowbun", "tx": 20, "ty": 29},
+      {"id": "chirp", "name": "Chirp", "tx": 25, "ty": 29},
+      {"id": "fluff", "name": "Fluff", "tx": 27, "ty": 26}
+    ],
+    "_comment_pokemon": "Party Pokemon spots. Every starter except his partner (it follows him) plus the wild Snowbun, Chirp and Fluff. Each wears a party hat and dances. Dialogue 'party.pokemon.<id>'."
+  },
+  "unlockTradingPostEarly": false,
+  "_comment_unlockTradingPostEarly": "true = Trading Post door opens immediately (for testing). MUST be false when you give the game to him.",
+  "releaseSchedule": {
+    "_comment": "Optional. Map of ballId -> ISO date (YYYY-MM-DD). Ball stays locked (sparkling) until that date. Empty = all unlocked.",
+    "locks": {},
+    "_comment_locks": "Example: {\"ball-golf-set\": \"2026-12-25\"} keeps that ball sparkling and unopenable until that date (device clock)."
+  },
+  "types": {
+    "_comment": "Card type colors (hex strings) and icon ids drawn by src/art/cards.js.",
+    "Steel":    {"color": "#9aa7b8", "dark": "#5b6778", "icon": "gear"},
+    "Fighting": {"color": "#d0623a", "dark": "#8a3a1c", "icon": "fist"},
+    "Ice":      {"color": "#8fd8ec", "dark": "#4a98b4", "icon": "snowflake"},
+    "Flying":   {"color": "#a9b8f0", "dark": "#6572b8", "icon": "wing"},
+    "Grass":    {"color": "#7cc562", "dark": "#3f8a34", "icon": "leaf"},
+    "Fire":     {"color": "#f08a3c", "dark": "#b0481c", "icon": "flame"},
+    "Electric": {"color": "#f6d84a", "dark": "#b89a1c", "icon": "bolt"},
+    "Normal":   {"color": "#d4c8b0", "dark": "#8f8368", "icon": "circle"}
+  },
+  "rarities": {
+    "_comment": "Order = lowest to highest. border = hex color, shimmer = holographic effect, revealTier = escalates SFX/flash.",
+    "Common":      {"border": "#8a8a8a", "shimmer": false, "revealTier": 0},
+    "Rare":        {"border": "#4a90d9", "shimmer": false, "revealTier": 1},
+    "Ultra Rare":  {"border": "#d9a441", "shimmer": true,  "revealTier": 2},
+    "Secret Rare": {"border": "#e45bd0", "shimmer": true,  "revealTier": 3}
+  },
+  "palette": {
+    "_comment": "Global warm cozy palette. ART module reads these as the base.",
+    "ink": "#2b1f2e", "snow": "#f4f1ea", "grassLight": "#8fbf6a", "grassDark": "#5f9a4e",
+    "wood": "#a8703c", "roof": "#b8483e", "water": "#4a8fc4", "sand": "#e6cf92", "glow": "#ffd479"
+  },
+  "balls": [
+    {"id": "ball-lulu-pace-breaker", "giftId": "lulu-pace-breaker", "map": "village", "tx": 5, "ty": 26, "hidden": false, "hintNpc": null},
+    {"id": "ball-on-court-tank", "giftId": "on-court-tank", "map": "village", "tx": 21, "ty": 26, "hidden": false, "hintNpc": null},
+    {"id": "ball-hayabusa-t3-gloves", "giftId": "hayabusa-t3-gloves", "map": "village", "tx": 34, "ty": 27, "hidden": false, "hintNpc": null},
+    {"id": "ball-tennis-crewneck", "giftId": "tennis-crewneck", "map": "village", "tx": 44, "ty": 31, "hidden": false, "hintNpc": null},
+    {"id": "ball-golf-set", "giftId": "golf-set", "map": "village", "tx": 14, "ty": 4, "hidden": false, "hintNpc": null},
+    {"id": "ball-dior-card-holder", "giftId": "dior-card-holder", "map": "village", "tx": 24, "ty": 7, "hidden": false, "hintNpc": null},
+    {"id": "ball-monos-carry-on-pro", "giftId": "monos-carry-on-pro", "map": "village", "tx": 11, "ty": 10, "hidden": false, "hintNpc": null},
+    {"id": "ball-ski-setup", "giftId": "ski-setup", "map": "village", "tx": 30, "ty": 7, "hidden": false, "hintNpc": null},
+    {"id": "ball-arcteryx-beta-ar", "giftId": "arcteryx-beta-ar", "map": "village", "tx": 38, "ty": 13, "hidden": false, "hintNpc": null},
+    {"id": "ball-orient-bambino-v2", "giftId": "orient-bambino-v2", "map": "village", "tx": 46, "ty": 8, "hidden": false, "hintNpc": null},
+    {"id": "ball-red-light-mask", "giftId": "red-light-mask", "map": "center", "tx": 3, "ty": 5, "hidden": false, "hintNpc": null},
+    {"id": "ball-orient-star", "giftId": "orient-star", "map": "lab", "tx": 9, "ty": 5, "hidden": false, "hintNpc": null},
+    {"id": "ball-babolat-pure-drive", "giftId": "babolat-pure-drive", "map": "house_his", "tx": 8, "ty": 6, "hidden": false, "hintNpc": null},
+    {"id": "ball-meta-quest-3s", "giftId": "meta-quest-3s", "map": "arcade", "tx": 9, "ty": 3, "hidden": false, "hintNpc": null},
+    {"id": "ball-sports-jersey", "giftId": "sports-jersey", "map": "arcade", "tx": 9, "ty": 6, "hidden": false, "hintNpc": null},
+    {"id": "ball-skydiving", "giftId": "skydiving", "map": "village", "tx": 5, "ty": 5, "hidden": true, "hintNpc": "ranger"},
+    {"id": "ball-sony-rx100", "giftId": "sony-rx100", "map": "village", "tx": 47, "ty": 3, "hidden": true, "hintNpc": "ranger"},
+    {"id": "ball-ps5", "giftId": "ps5", "map": "house_mine", "tx": 9, "ty": 2, "hidden": true, "hintNpc": "ranger"},
+    {"id": "ball-pokemon-chess-set", "giftId": "pokemon-chess-set", "map": "lab", "tx": 2, "ty": 8, "hidden": false, "hintNpc": null},
+    {"id": "ball-catan-bundle", "giftId": "catan-bundle", "map": "center", "tx": 10, "ty": 6, "hidden": false, "hintNpc": null},
+    {"id": "ball-don-julio-1942", "giftId": "don-julio-1942", "map": "house_his", "tx": 2, "ty": 7, "hidden": false, "hintNpc": null}
+  ],
+  "_comment_balls": "One per gift in gifts.json. map = map id, tx/ty = tile. hidden = Secret Rare (tucked away; the hintNpc ranger gives clues). Tiles are validated by npm run validate:world.",
+  "npcs": [
+    {"id": "kid", "name": "Brian", "map": "village", "tx": 9, "ty": 25, "sprite": "kid", "dialogueId": "npc.kid", "hintFor": [], "hintZone": "lake"},
+    {"id": "granny", "name": "Mother", "map": "village", "tx": 22, "ty": 27, "sprite": "granny", "dialogueId": "npc.granny", "hintFor": [], "hintZone": "village"},
+    {"id": "ranger", "name": "Father", "map": "village", "tx": 13, "ty": 12, "sprite": "ranger", "dialogueId": "npc.ranger", "hintFor": ["ball-skydiving", "ball-sony-rx100", "ball-ps5"], "hintZone": "forest"},
+    {"id": "professor", "name": "Professor Woodring", "map": "lab", "tx": 5, "ty": 2, "sprite": "professor", "dialogueId": "npc.professor", "hintFor": [], "hintZone": "lab"},
+    {"id": "clerk", "name": "Yasser", "map": "center", "tx": 2, "ty": 3, "sprite": "clerk", "dialogueId": "npc.clerk", "hintFor": [], "hintZone": "center"},
+    {"id": "gamer", "name": "Rayed", "map": "arcade", "tx": 6, "ty": 4, "sprite": "gamer", "dialogueId": "npc.gamer", "hintFor": [], "hintZone": "arcade"},
+    {"id": "gf", "name": "Liezeil", "map": "house_mine", "tx": 2, "ty": 5, "sprite": "gf", "dialogueId": "npc.gf", "hintFor": [], "hintZone": null}
+  ],
+  "_comment_npcs": "id, display name, map, tile, sprite (NPC_IDS), dialogueId (key in dialogue.json; '<id>.again' is used on repeat visits if present), hintFor = ball ids this NPC drops progressive hints for (dialogue key 'hint.<ballId>' = 3 strings, vague -> specific), hintZone = zone id whose unopened visible balls they count.",
+  "maps": [
+    {"id": "village", "name": "Belleville", "kind": "outdoor", "music": "village", "spawn": {"tx": 7, "ty": 23}, "zones": [{"id": "village", "name": "Downtown Belleville", "music": "village"}, {"id": "forest", "name": "Belleville Park", "music": "forest"}, {"id": "lake", "name": "Silver Lake", "music": "lake"}]},
+    {"id": "house_his", "name": "Christian's House", "kind": "interior", "music": "interior"},
+    {"id": "house_mine", "name": "Liezeil's House", "kind": "interior", "music": "interior"},
+    {"id": "lab", "name": "Livingston Lecture Hall", "kind": "interior", "music": "interior"},
+    {"id": "center", "name": "Amazon Break Room", "kind": "interior", "music": "interior"},
+    {"id": "arcade", "name": "Adobe Game Room", "kind": "interior", "music": "interior"}
+  ],
+  "_comment_maps": "Display data per map (geometry lives in src/maps/*.js). village.zones give names + music per zone rect.",
+  "world": {
+    "_comment": "World tunables. snow: falling snow; dayNightTint: false | 'auto' (by local clock) | 'dusk' | 'night'; lights: string lights + lamp glow.",
+    "snow": true,
+    "_comment_snow": "true = falling snow on the village map; false = clear weather.",
+    "dayNightTint": false,
+    "_comment_dayNightTint": "Screen tint over the world. false = none; 'auto' = follows the laptop's clock (dusk evenings, night after dark); 'dusk' or 'night' = always that tint.",
+    "lights": true,
+    "_comment_lights": "true = twinkling string lights and lamp glow; false = plain."
+  },
+  "starters": {
+    "_comment": "Starter partners. ids must match STARTER_IDS in src/art/keys.js (leafling, embertail, dewdrop); names are editable.",
+    "_comment_list": "Starter choices (ids are fixed to the art; rename the display names freely) offered in the Intro (name = label; color is currently unused).",
+    "list": [
+      {"id": "leafling", "name": "Leafling", "color": "#6cbf5a"},
+      {"id": "embertail", "name": "Embertail", "color": "#f0803c"},
+      {"id": "dewdrop", "name": "Dewdrop", "color": "#5aa8e0"}
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head><meta charset="utf-8"><title>Your Shopping Cart – Cozy Knit Goods</title></head>
+<body class="template-cart">
+<div class="free-shipping-bar" id="t-fs"><span>You're <span class="money">$7.05</span> away from free shipping!</span><div class="progress"><span style="width:90%"></span></div></div>
+<cart-items class="gradient color-background-1 is-empty--false">
+  <div class="title-wrapper-with-link"><h1 class="title title--primary">Your cart</h1></div>
+  <form action="/cart" class="cart__contents critical-hidden" method="post" id="cart">
+    <div class="cart__items" id="main-cart-items">
+      <table class="cart-items">
+        <thead><tr><th class="caption-with-letter-spacing" colspan="2" scope="col">Product</th><th scope="col">Quantity</th><th scope="col">Total</th></tr></thead>
+        <tbody>
+          <tr class="cart-item" id="CartItem-1">
+            <td class="cart-item__media"><img src="t.jpg" alt="Hand-Knit Merino Throw"></td>
+            <td class="cart-item__details"><a href="/products/throw" class="cart-item__name h4 break">Hand-Knit Merino Throw</a>
+              <div class="product-option"><dl><dd class="cart-item__old-price product-option" id="t-line1-was"><s>$179.00</s></dd><dd class="price price--end" id="t-line1-unit">$129.95</dd></dl></div></td>
+            <td class="cart-item__quantity"><quantity-input class="quantity"><input class="quantity__input" type="number" name="updates[]" value="1" min="0" aria-label="Quantity for Hand-Knit Merino Throw"></quantity-input></td>
+            <td class="cart-item__totals right"><div class="cart-item__price-wrapper"><span class="price price--end" id="t-line1">$129.95</span></div></td>
+          </tr>
+          <tr class="cart-item" id="CartItem-2">
+            <td class="cart-item__media"><img src="s.jpg" alt="Alpaca Socks"></td>
+            <td class="cart-item__details"><a href="#" class="cart-item__name">Alpaca Socks</a><div class="product-option">$12.00</div><dl><div class="product-option"><dt>Size: </dt><dd>M</dd></div></dl></td>
+            <td class="cart-item__quantity"><input class="quantity__input" type="number" value="2" aria-label="Quantity for Alpaca Socks"></td>
+            <td class="cart-item__totals right"><div class="cart-item__price-wrapper"><span class="price price--end" id="t-line2">$24.00</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </form>
+</cart-items>
+<div id="main-cart-footer" class="cart__footer-wrapper"><div class="cart__footer">
+  <div class="cart__blocks">
+    <div class="js-contents">
+      <div class="totals"><h2 class="totals__total">Subtotal</h2><p class="totals__subtotal-value" id="t-subtotal">$153.95 USD</p></div>
+      <div class="cart__discounts"><ul class="discounts list-unstyled"><li class="discounts__discount">GIFT10 (-$15.40)</li></ul></div>
+      <small class="tax-note caption-large rte">Taxes, discounts and <a href="/policies/shipping-policy">shipping</a> calculated at checkout</small>
+    </div>
+    <div class="cart__ctas"><button type="submit" id="checkout" class="cart__checkout-button button" name="checkout" aria-label="Check out, $153.95">Check out</button></div>
+    <div class="cart__dynamic-checkout-buttons additional-checkout-buttons"><afterpay-placement data-amount="153.95">4 interest-free payments of $38.49</afterpay-placement><klarna-placement data-purchase-amount="15395"><div>Pay in 4 interest-free payments of $38.49.</div></klarna-placement></div>
+  </div>
+</div></div>
+<!-- Shopify checkout order summary (one-page checkout, hashed classes) -->
+<aside class="_1fragem2i" aria-label="Order summary">
+  <div role="table" aria-label="Cost summary" class="_1qy6ue6x">
+    <div role="row" class="_1qy6ue61"><div role="rowheader" class="_1qy6ue65"><span class="_19gi7yt0">Subtotal · 3 items</span></div><div role="cell" class="_1qy6ue66" id="t-co-sub"><span translate="no" class="_19gi7yt0 _19gi7yt1a">$153.95</span></div></div>
+    <div role="row" class="_1qy6ue61"><div role="rowheader"><span>Discount</span><span>GIFT10</span></div><div role="cell" id="t-co-disc"><span translate="no">−$15.40</span></div></div>
+    <div role="row" class="_1qy6ue61"><div role="rowheader"><span>Shipping</span></div><div role="cell" id="t-co-ship"><span translate="no">$9.95</span></div></div>
+    <div role="row" class="_1qy6ue61"><div role="rowheader"><span>Estimated taxes</span></div><div role="cell" id="t-co-tax"><span translate="no">$12.16</span></div></div>
+    <div role="row" class="_1qy6ue61 _1qy6ue6c"><div role="rowheader"><strong>Total</strong></div><div role="cell" id="t-co-total"><strong><abbr translate="no" title="United States Dollars">USD</abbr> <strong translate="no">$160.66</strong></strong></div></div>
+  </div>
+</aside>
+<div class="sticky-checkout-bar" id="t-sticky"><span>Total: <span class="money">$153.95</span></span> <button>Checkout</button></div>
+</body>
+</html>

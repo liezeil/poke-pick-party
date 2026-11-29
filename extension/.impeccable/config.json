@@ -1,0 +1,413 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "test/fixtures/amazon-cart.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.488Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "test/fixtures/amazon-cart.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.498Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "test/fixtures/amazon-cart.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.508Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "test/fixtures/amazon-listing.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.518Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "test/fixtures/amazon-listing.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.527Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "test/fixtures/amazon-listing.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.536Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "test/fixtures/amazon-product.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.545Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "test/fixtures/amazon-product.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.555Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "test/fixtures/amazon-product.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.564Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "test/fixtures/arcteryx-cart.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.573Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "test/fixtures/arcteryx-cart.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.583Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "test/fixtures/arcteryx-cart.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.592Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "test/fixtures/arcteryx-listing.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.601Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "test/fixtures/arcteryx-listing.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.610Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "test/fixtures/arcteryx-listing.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.620Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "test/fixtures/arcteryx-product.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.629Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "test/fixtures/arcteryx-product.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.639Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "test/fixtures/arcteryx-product.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.648Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "test/fixtures/lululemon-cart.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.658Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "test/fixtures/lululemon-cart.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.667Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "test/fixtures/lululemon-cart.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.677Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "test/fixtures/lululemon-listing.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.686Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "test/fixtures/lululemon-listing.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.696Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "test/fixtures/lululemon-listing.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.705Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "test/fixtures/lululemon-product.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.714Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "test/fixtures/lululemon-product.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.724Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "test/fixtures/lululemon-product.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.733Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "test/fixtures/on-cart.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.742Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "test/fixtures/on-cart.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.752Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "test/fixtures/on-cart.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.761Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "test/fixtures/on-listing.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.770Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "test/fixtures/on-listing.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.779Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "test/fixtures/on-listing.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.789Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "test/fixtures/on-product.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.798Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "test/fixtures/on-product.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.808Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "test/fixtures/on-product.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.817Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "test/fixtures/shopify-cart.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.826Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "test/fixtures/shopify-cart.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.836Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "test/fixtures/shopify-cart.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.845Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "test/fixtures/shopify-listing.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.855Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "test/fixtures/shopify-listing.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.864Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "test/fixtures/shopify-listing.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.873Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "test/fixtures/shopify-product.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.882Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "test/fixtures/shopify-product.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.892Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "test/fixtures/shopify-product.html"
+        ],
+        "createdAt": "2026-11-28T00:00:23.902Z",
+        "reason": "Claude decided: test fixture mimicking retail markup for leak tests, never shipped UI"
+      }
+    ]
+  }
+}
